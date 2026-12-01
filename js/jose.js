@@ -29,6 +29,19 @@ function pintarEstado() {
 pintarEstado(); setInterval(pintarEstado, 60000);
 
 /* ---------- intro: se prende el cartel ---------- */
+function lamparas() {
+  const m = $('.marquesina'), L = m && $('.lamparas', m); if (!L) return;
+  const w = m.offsetWidth, h = m.offsetHeight, e = innerWidth < 600 ? 7 : 9, paso = innerWidth < 600 ? 20 : 26;
+  const W = w - 2 * e, Hh = h - 2 * e, nx = Math.max(2, Math.round(W / paso)), ny = Math.max(2, Math.round(Hh / paso));
+  const pts = [];
+  for (let k = 0; k < nx; k++) pts.push([e + W * k / nx, e]);
+  for (let k = 0; k < ny; k++) pts.push([e + W, e + Hh * k / ny]);
+  for (let k = 0; k < nx; k++) pts.push([e + W - W * k / nx, e + Hh]);
+  for (let k = 0; k < ny; k++) pts.push([e, e + Hh - Hh * k / ny]);
+  L.innerHTML = pts.map(([x, y], k) => `<i style="left:${x.toFixed(1)}px;top:${y.toFixed(1)}px;--k:${k};--p:${k % 2}"></i>`).join('');
+}
+lamparas();
+{ let lw = innerWidth; addEventListener('resize', () => { if (innerWidth !== lw) { lw = innerWidth; lamparas(); } }); document.fonts?.ready.then(lamparas); }
 const fin = () => { H.classList.remove('con-intro', 'bloq', 'prendiendo'); H.classList.add('listo'); };
 if (H.classList.contains('con-intro')) {
   H.classList.add('bloq');
@@ -95,6 +108,14 @@ const giro = $('#giro'), pizza = $('#pizza'), plato = $('#plato'), R = 440, N = 
   giro.innerHTML = html;
 }
 const porcs = $$('.porc', giro);
+const NOMBRES = ['Muzzarella', 'Napolitana', 'Fugazzeta', 'Gran José', 'Roquefort', 'Jamón y morrones', 'Fugazzeta rellena', 'Fainá'];
+const gnBox = $('#gustos-n');
+{
+  const mk = i => `<button type="button" class="gn" data-g="${i}" aria-pressed="false">${NOMBRES[i]}</button>`;
+  $('.gn-d', gnBox).innerHTML = [0, 1, 2, 3].map(mk).join('');
+  $('.gn-i', gnBox).innerHTML = [7, 6, 5, 4].map(mk).join('');
+  gnBox.addEventListener('click', e => { const b = e.target.closest('.gn'); if (!b) return; pizza.classList.remove('gira-sola'); const i = +b.dataset.g; elegir(sel === i ? -1 : i); });
+}
 let ang = 0, sel = -1;
 function pintarPlato() {
   if (sel < 0) return;
@@ -115,6 +136,7 @@ function pintarPlato() {
 function elegir(i) {
   sel = i; porcs.forEach((p, j) => p.classList.toggle('sel', j === i)); pizza.classList.toggle('hay-sel', i >= 0);
   $('#invita').style.opacity = i >= 0 ? 0 : 1;
+  $$('.gn', gnBox).forEach(b => { const on = +b.dataset.g === i; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); if (on && gnBox.scrollWidth > gnBox.clientWidth) gnBox.scrollTo({ left: b.offsetLeft - (gnBox.clientWidth - b.offsetWidth) / 2, behavior: 'smooth' }); });
   plato.setAttribute('aria-hidden', i < 0);
   if (i < 0) { plato.classList.remove('ver'); return; }
   pintarPlato();

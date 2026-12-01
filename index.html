@@ -28,9 +28,10 @@ addEventListener('resize',function(){if(innerWidth!==w){w=innerWidth;d.style.set
 <link rel="preload" href="fonts/sofia-sans-extra-condensed-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/public-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" href="img/hero-m-500.webp" imagesrcset="img/hero-m-500.webp 500w, img/hero-m-900.webp 900w" imagesizes="100vw" media="(max-width: 899px)">
+<link rel="preload" as="image" href="img/pano1-600.webp" imagesrcset="img/pano1-600.webp 600w, img/pano1-900.webp 900w" imagesizes="33vw" media="(min-width: 900px)">
 <link rel="stylesheet" href="kit/kit.css?v=1">
 <link rel="stylesheet" href="css/fuentes.css?v=1">
-<link rel="stylesheet" href="css/jose.css?v=1">
+<link rel="stylesheet" href="css/jose.css?v=2">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -57,9 +58,11 @@ addEventListener('resize',function(){if(innerWidth!==w){w=innerWidth;d.style.set
 <section class="hero" id="inicio" aria-label="Gran Pizzería José">
   <a class="sello" href="#top" aria-label="Gran Pizzería José, inicio"><b>JOSÉ</b><small>DEVOTO</small></a>
   <div class="cartel">
-    <div class="gran prende" style="--d:0">Gran</div>
-    <h1 class="letras" aria-label="Pizzería José"><span class="pal" aria-hidden="true"><span style="--i:0">P</span><span style="--i:1">i</span><span style="--i:2">z</span><span style="--i:3">z</span><span style="--i:4">e</span><span style="--i:5">r</span><span style="--i:6">í</span><span style="--i:7">a</span></span><span class="pal" aria-hidden="true"><span style="--i:8">J</span><span style="--i:9">o</span><span style="--i:10">s</span><span style="--i:11">é</span></span></h1>
-    <p class="neon cartel-neon">pizza al corte · desde 1943</p>
+    <div class="marquesina"><div class="lamparas" aria-hidden="true"></div>
+      <div class="gran prende" style="--d:0">Gran</div>
+      <h1 class="letras" aria-label="Pizzería José"><span class="pal" aria-hidden="true"><span style="--i:0">P</span><span style="--i:1">i</span><span style="--i:2">z</span><span style="--i:3">z</span><span style="--i:4">e</span><span style="--i:5">r</span><span style="--i:6">í</span><span style="--i:7">a</span></span><span class="pal" aria-hidden="true"><span style="--i:8">J</span><span style="--i:9">o</span><span style="--i:10">s</span><span style="--i:11">é</span></span></h1>
+      <p class="neon cartel-neon">pizza al corte · desde 1943</p>
+    </div>
     <div class="acciones">
       <span class="estado prende" style="--d:3" data-estado><i></i><span>Abierto</span></span>
       <a class="placa amarilla prende" style="--d:4" href="#carta">Armá tu pedido</a>
@@ -68,9 +71,9 @@ addEventListener('resize',function(){if(innerWidth!==w){w=innerWidth;d.style.set
   </div>
   <div class="ventana">
     <div class="panos">
-      <figure class="pano foto"><picture><source media="(min-width: 900px)" srcset="img/pano1-600.webp 600w, img/pano1-900.webp 900w" sizes="33vw"><img src="img/hero-m-500.webp" srcset="img/hero-m-500.webp 500w, img/hero-m-900.webp 900w" sizes="100vw" width="900" height="1025" alt="Pizza mitad roquefort y mitad napolitana frente a la pared de azulejos naranjas del local" fetchpriority="high" decoding="async"></picture></figure>
-      <figure class="pano foto solo-d"><img src="img/pano2-600.webp" srcset="img/pano2-600.webp 600w, img/pano2-900.webp 900w" sizes="33vw" width="900" height="900" alt="Porción de muzzarella con aceitunas: el queso se estira" loading="lazy" decoding="async"></figure>
-      <figure class="pano foto solo-d"><img src="img/pano3-600.webp" srcset="img/pano3-600.webp 600w, img/pano3-900.webp 900w" sizes="33vw" width="900" height="900" alt="El neón pizza al corte del salón y una pizza especial" loading="lazy" decoding="async"></figure>
+      <figure class="pano foto" style="--lq:url(data:image/webp;base64,UklGRmwAAABXRUJQVlA4IGAAAAAwAgCdASoMAA4ABABoJbACdEf/gdMY6pxu4AD58yoCDuDvMiY4JVBU88idVJMicGKlNhO/IgKpEQxLzM67MWgitDwCznmyliHYG/zqv4PEnkFDh4/f309w82rMcv+SOAA=);--lqd:url(data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAAAQAgCdASoMAAwABABoJbACdAEO8MZ25FUAAMs0kvEnv321b5/LZ6Gmas/rIw9Qes6rdIn3y2G7yiBRHtxTXsAYRHdVHcDsJMqi/4ItIRdx8hus2DfvAAAA)"><picture><source media="(min-width: 900px)" srcset="img/pano1-600.webp 600w, img/pano1-900.webp 900w" sizes="33vw"><img src="img/hero-m-500.webp" srcset="img/hero-m-500.webp 500w, img/hero-m-900.webp 900w" sizes="100vw" width="900" height="1025" alt="Pizza mitad roquefort y mitad napolitana frente a la pared de azulejos naranjas del local" fetchpriority="high" decoding="async"></picture></figure>
+      <figure class="pano foto solo-d" style="--lqd:url(data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAADwAQCdASoMAAwABABoJYgCdAEQFBFeJ9AA/qDewR7dRyiQdEq3RcVqk4mmDWvJgQSTR2+BXPa5Mpz0cebFAAAA)"><img src="img/pano2-600.webp" srcset="img/pano2-600.webp 600w, img/pano2-900.webp 900w" sizes="33vw" width="900" height="900" alt="Porción de muzzarella con aceitunas: el queso se estira" decoding="async"></figure>
+      <figure class="pano foto solo-d" style="--lqd:url(data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAAAQAgCdASoMAAwABABoJbACdADdhtn4c4gAAP1PjqI+4mmOZZZKZCjN0vx6Eku2a40/1f7xrsjs4Ih2NiUpmLUD//4vBP+8iaKK/AAA)"><img src="img/pano3-600.webp" srcset="img/pano3-600.webp 600w, img/pano3-900.webp 900w" sizes="33vw" width="900" height="900" alt="El neón pizza al corte del salón y una pizza especial" decoding="async"></figure>
     </div>
     <span class="etiqueta prende" style="--d:6">Av. San Martín 6915 · <b>Villa Devoto</b></span>
   </div>
@@ -86,6 +89,7 @@ addEventListener('resize',function(){if(innerWidth!==w){w=innerWidth;d.style.set
       <g class="giro" id="giro"></g>
     </svg>
     <div class="invita" id="invita" aria-hidden="true">Tocá una porción</div>
+    <div class="gustos-n" id="gustos-n" role="group" aria-label="Elegí un gusto"><div class="gn-d"></div><div class="gn-i"></div></div>
     <div class="plato" id="plato" role="dialog" aria-labelledby="pl-n" aria-hidden="true">
       <button class="cerrar" type="button" aria-label="Cerrar">×</button>
       <div class="marca">José · Devoto</div>
@@ -228,6 +232,6 @@ addEventListener('resize',function(){if(innerWidth!==w){w=innerWidth;d.style.set
 </footer>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script type="module" src="js/jose.js?v=1"></script>
+<script type="module" src="js/jose.js?v=2"></script>
 </body>
 </html>
