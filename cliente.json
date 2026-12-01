@@ -1,0 +1,680 @@
+{
+ "$schema": "./docs/cliente.schema.json",
+ "id": "pizzeria-jose",
+ "nombre": "Gran Pizzería José",
+ "pais": "AR",
+ "idioma": "es",
+ "modo": "demo",
+ "whatsapp": "5491151604697",
+ "instagram": "pizzeriajosedevoto",
+ "prefijoPedido": "PJ",
+ "supabase": {
+  "url": "",
+  "anonKey": ""
+ },
+ "marca": {
+  "logo": "img/sello.png",
+  "logoPanel": "img/sello.png",
+  "colores": {
+   "fondo": "#F4F1EC",
+   "superficie": "#FFFFFF",
+   "texto": "#151515",
+   "primario": "#C8141C",
+   "acento": "#F5C21B",
+   "borde": "#151515"
+  },
+  "fuentes": {
+   "titulos": "'Sofia XC', 'Arial Narrow', sans-serif",
+   "texto": "'Public Sans', system-ui, sans-serif",
+   "googleFonts": "",
+   "css": "css/fuentes.css"
+  },
+  "estilo": {
+   "forma": "redondeada",
+   "sombra": "dura",
+   "borde": "2px",
+   "mayusculas": true
+  }
+ },
+ "modulos": {
+  "carta": true,
+  "carrito": true,
+  "reservas": false,
+  "admin": true
+ },
+ "horarios": {
+  "lun": [
+   [
+    "12:00",
+    "16:00"
+   ],
+   [
+    "19:00",
+    "23:30"
+   ]
+  ],
+  "mar": [
+   [
+    "12:00",
+    "16:00"
+   ],
+   [
+    "19:00",
+    "23:30"
+   ]
+  ],
+  "mie": [
+   [
+    "12:00",
+    "16:00"
+   ],
+   [
+    "19:00",
+    "23:30"
+   ]
+  ],
+  "jue": [
+   [
+    "12:00",
+    "16:00"
+   ],
+   [
+    "19:00",
+    "23:30"
+   ]
+  ],
+  "vie": [
+   [
+    "12:00",
+    "16:00"
+   ],
+   [
+    "19:00",
+    "23:30"
+   ]
+  ],
+  "sab": [
+   [
+    "12:00",
+    "16:00"
+   ],
+   [
+    "19:00",
+    "23:30"
+   ]
+  ],
+  "dom": [
+   [
+    "19:00",
+    "23:30"
+   ]
+  ]
+ },
+ "pedidos": {
+  "salidas": [
+   "whatsapp",
+   "mercadopago"
+  ],
+  "tipos": [
+   "retiro",
+   "delivery"
+  ],
+  "envio": 0,
+  "minimo": 0,
+  "sinPrecio": "a_confirmar"
+ },
+ "pagos": {
+  "mercadopago": {
+   "endpoint": "https://kit-demos-amf.vercel.app/api/mp-preference",
+   "modo": "sandbox"
+  }
+ },
+ "carta": {
+  "categorias": [
+   {
+    "id": "clasicas",
+    "nombre": "Pizzas clásicas",
+    "bajada": "Media masa, al molde. Por porción o grande."
+   },
+   {
+    "id": "especiales",
+    "nombre": "Especiales",
+    "bajada": "Las de la casa."
+   },
+   {
+    "id": "faina",
+    "nombre": "Fainá",
+    "bajada": "Porción o entera."
+   },
+   {
+    "id": "empanadas",
+    "nombre": "Empanadas",
+    "bajada": "Fritas y al horno. Por unidad o docena."
+   },
+   {
+    "id": "cocina",
+    "nombre": "Cocina"
+   },
+   {
+    "id": "postres",
+    "nombre": "Postres"
+   },
+   {
+    "id": "bebidas",
+    "nombre": "Bebidas"
+   }
+  ],
+  "productos": [
+   {
+    "id": "muzzarella",
+    "categoria": "clasicas",
+    "nombre": "Muzzarella",
+    "descripcion": "Salsa de tomate, muzzarella y aceitunas.",
+    "precio": null,
+    "variantes": [
+     {
+      "id": "porcion",
+      "nombre": "Porción",
+      "precio": null
+     },
+     {
+      "id": "grande",
+      "nombre": "Grande",
+      "precio": null
+     }
+    ],
+    "foto": "img/c-muzza-480.webp"
+   },
+   {
+    "id": "napolitana",
+    "categoria": "clasicas",
+    "nombre": "Napolitana",
+    "descripcion": "Muzzarella, tomate en rodajas, ajo y orégano.",
+    "precio": null,
+    "variantes": [
+     {
+      "id": "porcion",
+      "nombre": "Porción",
+      "precio": null
+     },
+     {
+      "id": "grande",
+      "nombre": "Grande",
+      "precio": null
+     }
+    ],
+    "foto": "img/c-napo-480.webp"
+   },
+   {
+    "id": "fugazza",
+    "categoria": "clasicas",
+    "nombre": "Fugazza",
+    "descripcion": "Cebolla, orégano y aceite de oliva.",
+    "precio": null,
+    "variantes": [
+     {
+      "id": "porcion",
+      "nombre": "Porción",
+      "precio": null
+     },
+     {
+      "id": "grande",
+      "nombre": "Grande",
+      "precio": null
+     }
+    ]
+   },
+   {
+    "id": "fugazzeta",
+    "categoria": "clasicas",
+    "nombre": "Fugazzeta",
+    "descripcion": "Cebolla y muzzarella gratinada.",
+    "precio": null,
+    "variantes": [
+     {
+      "id": "porcion",
+      "nombre": "Porción",
+      "precio": null
+     },
+     {
+      "id": "grande",
+      "nombre": "Grande",
+      "precio": null
+     }
+    ],
+    "foto": "img/c-fuga-480.webp"
+   },
+   {
+    "id": "fugazzeta-rellena",
+    "categoria": "clasicas",
+    "nombre": "Fugazzeta rellena",
+    "descripcion": "Doble masa rellena de muzzarella, con cebolla arriba.",
+    "precio": null,
+    "variantes": [
+     {
+      "id": "porcion",
+      "nombre": "Porción",
+      "precio": null
+     },
+     {
+      "id": "grande",
+      "nombre": "Grande",
+      "precio": null
+     }
+    ],
+    "foto": "img/c-rellena-480.webp"
+   },
+   {
+    "id": "jamon-morrones",
+    "categoria": "clasicas",
+    "nombre": "Jamón y morrones",
+    "descripcion": "Muzzarella, jamón cocido y morrones.",
+    "precio": null,
+    "variantes": [
+     {
+      "id": "porcion",
+      "nombre": "Porción",
+      "precio": null
+     },
+     {
+      "id": "grande",
+      "nombre": "Grande",
+      "precio": null
+     }
+    ],
+    "foto": "img/c-jym-480.webp"
+   },
+   {
+    "id": "calabresa",
+    "categoria": "clasicas",
+    "nombre": "Calabresa",
+    "descripcion": "Muzzarella y longaniza calabresa.",
+    "precio": null,
+    "variantes": [
+     {
+      "id": "porcion",
+      "nombre": "Porción",
+      "precio": null
+     },
+     {
+      "id": "grande",
+      "nombre": "Grande",
+      "precio": null
+     }
+    ]
+   },
+   {
+    "id": "roquefort",
+    "categoria": "clasicas",
+    "nombre": "Roquefort",
+    "descripcion": "Muzzarella y roquefort.",
+    "precio": null,
+    "variantes": [
+     {
+      "id": "porcion",
+      "nombre": "Porción",
+      "precio": null
+     },
+     {
+      "id": "grande",
+      "nombre": "Grande",
+      "precio": null
+     }
+    ],
+    "foto": "img/c-roque-480.webp"
+   },
+   {
+    "id": "provenzal",
+    "categoria": "clasicas",
+    "nombre": "Provenzal",
+    "descripcion": "Muzzarella, ajo y perejil.",
+    "precio": null,
+    "variantes": [
+     {
+      "id": "porcion",
+      "nombre": "Porción",
+      "precio": null
+     },
+     {
+      "id": "grande",
+      "nombre": "Grande",
+      "precio": null
+     }
+    ]
+   },
+   {
+    "id": "gran-jose",
+    "categoria": "especiales",
+    "nombre": "Gran José",
+    "descripcion": "La de la casa: muzzarella, jamón, morrones, palmitos y huevo duro.",
+    "precio": null,
+    "variantes": [
+     {
+      "id": "porcion",
+      "nombre": "Porción",
+      "precio": null
+     },
+     {
+      "id": "grande",
+      "nombre": "Grande",
+      "precio": null
+     }
+    ],
+    "foto": "img/c-especial-480.webp"
+   },
+   {
+    "id": "gran-roquefort",
+    "categoria": "especiales",
+    "nombre": "Gran Roquefort",
+    "descripcion": "Muzzarella, jamón y roquefort.",
+    "precio": null,
+    "variantes": [
+     {
+      "id": "porcion",
+      "nombre": "Porción",
+      "precio": null
+     },
+     {
+      "id": "grande",
+      "nombre": "Grande",
+      "precio": null
+     }
+    ]
+   },
+   {
+    "id": "americana",
+    "categoria": "especiales",
+    "nombre": "Americana",
+    "descripcion": "Muzzarella, panceta y morrones.",
+    "precio": null,
+    "variantes": [
+     {
+      "id": "porcion",
+      "nombre": "Porción",
+      "precio": null
+     },
+     {
+      "id": "grande",
+      "nombre": "Grande",
+      "precio": null
+     }
+    ]
+   },
+   {
+    "id": "jamon-palmitos",
+    "categoria": "especiales",
+    "nombre": "Jamón y palmitos",
+    "descripcion": "Muzzarella, jamón cocido y palmitos.",
+    "precio": null,
+    "variantes": [
+     {
+      "id": "porcion",
+      "nombre": "Porción",
+      "precio": null
+     },
+     {
+      "id": "grande",
+      "nombre": "Grande",
+      "precio": null
+     }
+    ]
+   },
+   {
+    "id": "muzza-anchoas",
+    "categoria": "especiales",
+    "nombre": "Muzzarella con anchoas",
+    "descripcion": "Muzzarella, anchoas y aceitunas.",
+    "precio": null,
+    "variantes": [
+     {
+      "id": "porcion",
+      "nombre": "Porción",
+      "precio": null
+     },
+     {
+      "id": "grande",
+      "nombre": "Grande",
+      "precio": null
+     }
+    ]
+   },
+   {
+    "id": "faina",
+    "categoria": "faina",
+    "nombre": "Fainá",
+    "descripcion": "Para ponerle arriba a la porción, a la porteña.",
+    "precio": null,
+    "variantes": [
+     {
+      "id": "porcion",
+      "nombre": "Porción",
+      "precio": null
+     },
+     {
+      "id": "entera",
+      "nombre": "Entera",
+      "precio": null
+     }
+    ],
+    "foto": "img/c-faina-480.webp"
+   },
+   {
+    "id": "emp-carne",
+    "categoria": "empanadas",
+    "nombre": "Carne",
+    "descripcion": "Frita o al horno.",
+    "precio": null,
+    "variantes": [
+     {
+      "id": "unidad",
+      "nombre": "Unidad",
+      "precio": null
+     },
+     {
+      "id": "docena",
+      "nombre": "Docena",
+      "precio": null
+     }
+    ],
+    "foto": "img/c-empfrita-480.webp"
+   },
+   {
+    "id": "emp-pollo",
+    "categoria": "empanadas",
+    "nombre": "Pollo",
+    "descripcion": "Frita o al horno.",
+    "precio": null,
+    "variantes": [
+     {
+      "id": "unidad",
+      "nombre": "Unidad",
+      "precio": null
+     },
+     {
+      "id": "docena",
+      "nombre": "Docena",
+      "precio": null
+     }
+    ]
+   },
+   {
+    "id": "emp-jyq",
+    "categoria": "empanadas",
+    "nombre": "Jamón y queso",
+    "descripcion": "Frita o al horno.",
+    "precio": null,
+    "variantes": [
+     {
+      "id": "unidad",
+      "nombre": "Unidad",
+      "precio": null
+     },
+     {
+      "id": "docena",
+      "nombre": "Docena",
+      "precio": null
+     }
+    ],
+    "foto": "img/c-emphorno-480.webp"
+   },
+   {
+    "id": "emp-verdura",
+    "categoria": "empanadas",
+    "nombre": "Verdura",
+    "descripcion": "Al horno.",
+    "precio": null,
+    "variantes": [
+     {
+      "id": "unidad",
+      "nombre": "Unidad",
+      "precio": null
+     },
+     {
+      "id": "docena",
+      "nombre": "Docena",
+      "precio": null
+     }
+    ]
+   },
+   {
+    "id": "emp-queso-cebolla",
+    "categoria": "empanadas",
+    "nombre": "Queso y cebolla",
+    "descripcion": "Al horno.",
+    "precio": null,
+    "variantes": [
+     {
+      "id": "unidad",
+      "nombre": "Unidad",
+      "precio": null
+     },
+     {
+      "id": "docena",
+      "nombre": "Docena",
+      "precio": null
+     }
+    ]
+   },
+   {
+    "id": "emp-humita",
+    "categoria": "empanadas",
+    "nombre": "Humita",
+    "descripcion": "Al horno.",
+    "precio": null,
+    "variantes": [
+     {
+      "id": "unidad",
+      "nombre": "Unidad",
+      "precio": null
+     },
+     {
+      "id": "docena",
+      "nombre": "Docena",
+      "precio": null
+     }
+    ]
+   },
+   {
+    "id": "super-milanesa",
+    "categoria": "cocina",
+    "nombre": "Súper milanesa",
+    "descripcion": "En pan de pizza, con lechuga, tomate, jamón y queso.",
+    "precio": null,
+    "foto": "img/c-mila-480.webp"
+   },
+   {
+    "id": "flan",
+    "categoria": "postres",
+    "nombre": "Flan casero",
+    "descripcion": "Con dulce de leche o crema.",
+    "precio": null,
+    "foto": "img/c-postres-480.webp"
+   },
+   {
+    "id": "sopa-inglesa",
+    "categoria": "postres",
+    "nombre": "Sopa inglesa",
+    "descripcion": "",
+    "precio": null
+   },
+   {
+    "id": "almendrado",
+    "categoria": "postres",
+    "nombre": "Almendrado",
+    "descripcion": "",
+    "precio": null
+   },
+   {
+    "id": "charlotte",
+    "categoria": "postres",
+    "nombre": "Charlotte",
+    "descripcion": "",
+    "precio": null,
+    "foto": "img/c-postre-480.webp"
+   },
+   {
+    "id": "moscato",
+    "categoria": "bebidas",
+    "nombre": "Moscato",
+    "descripcion": "Con soda, como manda la pizza.",
+    "precio": null,
+    "variantes": [
+     {
+      "id": "cuarto",
+      "nombre": "Jarra 1/4",
+      "precio": null
+     },
+     {
+      "id": "medio",
+      "nombre": "Jarra 1/2",
+      "precio": null
+     },
+     {
+      "id": "litro",
+      "nombre": "Jarra 1 l",
+      "precio": null
+     }
+    ]
+   },
+   {
+    "id": "chopp",
+    "categoria": "bebidas",
+    "nombre": "Chopp",
+    "descripcion": "Tirado.",
+    "precio": null,
+    "foto": "img/c-chopp-480.webp",
+    "variantes": [
+     {
+      "id": "chopp",
+      "nombre": "Chopp",
+      "precio": null
+     },
+     {
+      "id": "jarra",
+      "nombre": "Jarra 1 l",
+      "precio": null
+     }
+    ]
+   },
+   {
+    "id": "gaseosa",
+    "categoria": "bebidas",
+    "nombre": "Gaseosa",
+    "descripcion": "",
+    "precio": null
+   },
+   {
+    "id": "agua",
+    "categoria": "bebidas",
+    "nombre": "Agua mineral",
+    "descripcion": "Con o sin gas.",
+    "precio": null
+   }
+  ]
+ },
+ "textos": {
+  "tuPedido": "Tu caja",
+  "enviarPedido": "Mandásela a José",
+  "carritoVacioSub": "Elegí del tablero y armá tu caja."
+ }
+}
