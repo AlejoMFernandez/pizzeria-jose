@@ -108,6 +108,7 @@ const giro = $('#giro'), pizza = $('#pizza'), plato = $('#plato'), R = 440, N = 
   giro.innerHTML = html;
 }
 const porcs = $$('.porc', giro);
+porcs.forEach(g => { g.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') $(`.gn[data-g="${g.dataset.i}"]`)?.classList.add('hover'); }); g.addEventListener('pointerleave', () => $(`.gn[data-g="${g.dataset.i}"]`)?.classList.remove('hover')); });
 const NOMBRES = ['Muzzarella', 'Napolitana', 'Fugazzeta', 'Gran José', 'Roquefort', 'Jamón y morrones', 'Fugazzeta rellena', 'Fainá'];
 const gnBox = $('#gustos-n');
 {
@@ -190,21 +191,22 @@ pizza.addEventListener('keydown', e => {
 const indice = $('.indice'), pantalla = $('#pantalla'), fotoP = $('.pantalla-foto');
 let cats = [], catActual = 0;
 const COLS = { porcion: 'Porción', grande: 'Grande', entera: 'Entera', unidad: 'Unidad', docena: 'Docena' };
-function precioHTML(p, v) {
+function precioHTML(p, v, sinRotulo) {
   const pr = v ? v.precio : p.precio, txt = plata(pr);
   const lbl = `Sumar ${v ? v.nombre.toLowerCase() + ' de ' : ''}${p.nombre}`;
-  return `<span class="precio">${v ? `<small class="vn">${v.nombre}</small>` : ''}<span class="p${txt ? '' : ' consultar'}">${txt ? txt.replace(/\s/g, ' ') : 'a confirmar'}</span><button type="button" class="mas" data-add-id="${p.id}"${v ? ` data-add-var="${v.id}"` : ''} aria-label="${lbl}"><i class="cuenta" hidden></i></button></span>`;
+  return `<span class="precio">${v && !sinRotulo ? `<small class="vn">${v.nombre}</small>` : ''}<span class="p${txt ? '' : ' consultar'}">${txt ? txt.replace(/\s/g, ' ') : 'a confirmar'}</span><button type="button" class="mas" data-add-id="${p.id}"${v ? ` data-add-var="${v.id}"` : ''} aria-label="${lbl}"><i class="cuenta" hidden></i></button></span>`;
 }
 let pagina = 0;
 const porPagina = () => innerWidth < 900 ? (innerHeight < 780 ? 4 : 5) : (innerHeight < 760 ? 5 : 6);
 function filasDe(k) {
   const c = cats[k], lista = productos.filter(p => p.categoria === c.id && p.disponible !== false);
-  const conV = lista.find(p => p.variantes?.length === 2);
+  const dos = lista.filter(p => p.variantes?.length), firma = p => p.variantes.map(v => v.nombre).join('|');
+  const conV = dos.length && dos[0].variantes.length === 2 && dos.every(p => firma(p) === firma(dos[0])) ? dos[0] : null;
   const filas = [];
   lista.forEach(p => {
     const vs = p.variantes || [];
     if (vs.length === 2 && conV) filas.push({ p, html: precioHTML(p, vs[0]) + precioHTML(p, vs[1]), una: false });
-    else if (vs.length) vs.forEach(v => filas.push({ p, sub: v.nombre, html: precioHTML(p, v), una: true }));
+    else if (vs.length) vs.forEach(v => filas.push({ p, sub: v.nombre, html: precioHTML(p, v, true), una: true }));
     else filas.push({ p, html: precioHTML(p, null), una: true });
   });
   return { c, lista, conV, filas, paginas: Math.max(1, Math.ceil(filas.length / porPagina())) };
