@@ -198,6 +198,7 @@ function precioHTML(p, v, sinRotulo) {
 }
 let pagina = 0;
 const porPagina = () => innerWidth < 900 ? (innerHeight < 780 ? 4 : 5) : (innerHeight < 760 ? 5 : 6);
+const nDe = len => len <= porPagina() + 1 ? Math.max(len, 1) : porPagina();
 function filasDe(k) {
   const c = cats[k], lista = productos.filter(p => p.categoria === c.id && p.disponible !== false);
   const dos = lista.filter(p => p.variantes?.length), firma = p => p.variantes.map(v => v.nombre).join('|');
@@ -206,10 +207,10 @@ function filasDe(k) {
   lista.forEach(p => {
     const vs = p.variantes || [];
     if (vs.length === 2 && conV) filas.push({ p, html: precioHTML(p, vs[0]) + precioHTML(p, vs[1]), una: false });
-    else if (vs.length) vs.forEach(v => filas.push({ p, sub: v.nombre, html: precioHTML(p, v, true), una: true }));
+    else if (vs.length) vs.forEach(v => filas.push({ p, sub: v.nombre.toLowerCase() === p.nombre.toLowerCase() ? '' : v.nombre, html: precioHTML(p, v, true), una: true }));
     else filas.push({ p, html: precioHTML(p, null), una: true });
   });
-  return { c, lista, conV, filas, paginas: Math.max(1, Math.ceil(filas.length / porPagina())) };
+  return { c, lista, conV, filas, paginas: Math.max(1, Math.ceil(filas.length / nDe(filas.length))) };
 }
 function pintarCarta(i, foco, pag = 0) {
   catActual = (i + cats.length) % cats.length;
@@ -221,7 +222,7 @@ function pintarCarta(i, foco, pag = 0) {
   const cols = $('.pantalla-cols', pantalla);
   if (conV) { cols.className = 'pantalla-cols'; cols.innerHTML = `<span></span><span>${conV.variantes[0].nombre}</span><span>${conV.variantes[1].nombre}</span>`; }
   else { cols.className = 'pantalla-cols una'; cols.innerHTML = '<span></span><span>Precio</span>'; }
-  const n = porPagina(), vis = filas.slice(pagina * n, pagina * n + n);
+  const n = nDe(filas.length), vis = filas.slice(pagina * n, pagina * n + n);
   $('.filas', pantalla).innerHTML = vis.map((f, k) => `<li class="fila${f.una || !conV ? ' una' : ''}" style="--i:${k}" data-id="${f.p.id}"><span class="nom"><b class="${f.p.foto ? 'con-foto' : ''}">${f.p.nombre}${f.sub ? ' · ' + f.sub : ''}</b>${f.p.descripcion ? `<small>${f.p.descripcion}</small>` : ''}</span><span class="precios-f">${f.html}</span></li>`).join('');
   const [ant, sig] = $$('.pasar', pantalla);
   $('span', ant).textContent = pagina > 0 ? `${c.nombre} ${pagina}/${paginas}` : cats[(catActual - 1 + cats.length) % cats.length].nombre;
